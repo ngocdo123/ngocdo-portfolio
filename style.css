@@ -484,13 +484,24 @@ ol.notes{padding-left:22px}
 .hard{list-style:none;margin-bottom:18px}
 .hard li{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:22px;align-items:center;padding:20px 0;border-bottom:2px dashed rgba(255,255,255,.5)}
 .hard span{font-size:2.2rem;color:var(--yellow);font-weight:700}
-.sources{margin-top:64px;font-size:.85rem;opacity:.9}
-.sources h3{margin:14px 0 4px;font-size:.95rem}
+.sources{margin-top:56px;color:var(--ink)}
+.story .sources h3.bar{margin:0 0 4px;font:700 .95rem/1 "Be Vietnam Pro",sans-serif;color:#fff}
+.sources .inner{background:var(--paper);padding:20px}
+.tools{list-style:none;display:grid;grid-template-columns:1fr 1fr 2fr;gap:16px}
+.tools>li{background:#fff;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:16px}
+.tools h4{margin-top:10px;font-size:1.05rem;line-height:1.35}
+.tools .where{display:inline-block;margin:6px 0 10px;padding:0 10px;background:var(--yellow);border:2px solid var(--ink);font-size:.8rem;font-weight:600}
+.tools ul{list-style:none;font-size:.9rem;line-height:1.5}
+.tools ul li{padding:7px 0;border-top:2px dashed #999}
+.credit-img{display:flex;align-items:center;gap:14px;margin-top:22px;font-size:.85rem}
+.sources .tools .ico{width:64px;height:64px}
+.sources .credit-img .ico{width:48px;height:48px}
 @media (max-width:860px){
   .spread,.path{grid-template-columns:minmax(0,1fr)}
   .spread{gap:8px;margin-bottom:48px}
   .path{gap:24px;margin-bottom:48px}
   .path li:nth-child(3n+2){translate:none}
+  .tools{grid-template-columns:minmax(0,1fr)}
   .hard li{grid-template-columns:minmax(0,1fr);gap:4px}
   .hard span{rotate:90deg;justify-self:start}
 }
@@ -562,3 +573,105 @@ tbody th{position:static;background:var(--yellow);color:var(--ink);width:22%}
 .strip.phones a{flex-basis:230px}
 .pane-body h4{margin:14px 0 6px;font-size:.95rem}
 #san-pham .pane-body>h3{margin-top:32px}
+
+/* illustrated layout */
+.ico{width:64px;height:64px;flex:none}
+/* lesson header: picture beside the title */
+#bai:not(.recap-page)>.wrap>h1{max-width:min(22ch,100% - 420px)}
+.deco.art{width:400px;height:auto;top:-8px}
+.deco.art img{width:100%;height:auto}
+.deco.art .num{right:auto;left:-20px;top:auto;bottom:0;width:86px;height:86px;font-size:2rem}
+.deco.art .sparkle{left:-30px;top:30px}
+.recap-page .deco.art{width:300px;top:-36px}
+.recap-page .spread{margin-top:56px}
+.path .thumb{max-height:170px}
+.lessons .thumb{width:100%;height:auto;aspect-ratio:2/1;object-fit:contain;background:var(--blue);border:2px solid var(--ink);padding:6px}
+
+/* steps as cards */
+.timeline.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:8px}
+.timeline.flow>li,.timeline.rows>li{background:#fff;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:16px 14px}
+.timeline.flow>li::before,.timeline.rows>li::before{left:auto;right:10px;top:10px}
+.timeline.flow>li::after,.timeline.rows>li::after{content:none}
+.timeline.flow .ico,.timeline.rows>li>.ico{margin-bottom:8px}
+.timeline.flow ul{padding-left:16px;font-size:.88rem}
+.timeline.rows{display:grid;gap:18px}
+.timeline.rows>li{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:18px;align-content:start;padding:18px 56px 18px 18px}
+.timeline.rows>li>.ico{grid-row:1/span 3;width:96px;height:96px}
+.timeline.rows>li>p{font-weight:700;font-size:1.05rem}
+.timeline.rows ul:empty{display:none}
+.hard.pairs{margin:22px 0 0}
+.hard.pairs li{border:0;padding:0;margin-bottom:14px;align-items:stretch}
+.hard.pairs p{display:flex;gap:14px;align-items:center;padding:14px 16px;background:#fff;border:3px solid var(--ink)}
+.hard.pairs p:last-child{background:var(--lime)}
+.hard.pairs span{align-self:center;color:var(--title)}
+
+/* problem and fix cards */
+.notes.fixes{list-style:none;padding:0;max-width:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.notes.fixes li{margin:0;padding:78px 16px 16px;position:relative;background:var(--yellow) url(assets/art/i-warn.svg) 14px 10px/58px no-repeat;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);color:var(--ink)}
+.notes.fixes strong{display:block;margin-bottom:6px}
+.notes.queries{list-style:none;padding:0;max-width:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}
+.notes.queries li{margin:0;font-size:.9rem}
+.notes.queries code{display:block;background:#fff url(assets/art/i-search.svg) 6px center/34px no-repeat;border:3px solid var(--ink);border-radius:30px;padding:10px 14px 10px 48px;margin-bottom:6px}
+.notes.queries li{color:var(--ink)}
+
+/* lesson 2: criteria and charts */
+.criteria{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.criteria>li,.team>li{background:var(--paper);color:var(--ink);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:16px 14px;text-align:center}
+.criteria .ico,.team .ico{margin:0 auto 8px}
+#bai .criteria h4,#bai .team h4{margin:0 0 10px}
+.criteria ul{list-style:none;text-align:left;font-size:.8rem;line-height:1.45}
+.criteria ul li{display:flex;gap:8px;padding:8px 0;border-top:2px dashed #999}
+.criteria b{flex:none;width:22px;height:22px;display:grid;place-items:center;background:var(--yellow);border:2px solid var(--ink)}
+.criteria ul li:nth-child(2) b{background:var(--pink)}
+.criteria ul li:nth-child(3) b{background:var(--gray)}
+.charts{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:24px;margin-top:32px}
+.charts figure{background:var(--paper);color:var(--ink);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:18px;display:flex;flex-direction:column;align-items:center;gap:16px}
+#san-pham .charts figcaption{margin:0;color:var(--ink);opacity:1;font-size:1rem;font-weight:700}
+.donut{width:170px;aspect-ratio:1;border-radius:50%;border:3px solid var(--ink);background:conic-gradient(var(--title) var(--p),var(--pink) 0);display:grid;place-items:center}
+.donut span{width:96px;aspect-ratio:1;border-radius:50%;border:3px solid var(--ink);background:#fff;display:grid;place-content:center;text-align:center;font:1.9rem/1 var(--display)}
+.donut small{font:600 .75rem "Be Vietnam Pro",sans-serif}
+.legend{list-style:none;display:flex;gap:20px;font-weight:600}
+.legend i{display:inline-block;width:14px;height:14px;margin-right:6px;border:2px solid var(--ink);background:var(--title)}
+.legend .k2{background:var(--pink)}
+.columns{list-style:none;display:flex;align-items:flex-end;gap:12px;width:100%;flex:1;min-height:200px}
+.columns li{flex:1;align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;font-size:.82rem}
+.columns i{display:block;width:100%;height:calc(var(--v) * 150px);background:var(--lime);border:3px solid var(--ink)}
+
+/* lesson 4: agenda bar and members */
+.agenda{list-style:none;display:flex;margin-bottom:14px;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.agenda li{flex:var(--m) 1 0;padding:12px 0;text-align:center;color:var(--ink);background:var(--yellow)}
+.agenda li+li{border-left:3px solid var(--ink)}
+.agenda li:nth-child(3n+2){background:var(--pink)}
+.agenda li:nth-child(3n){background:var(--lime)}
+.team{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;font-size:.85rem;line-height:1.5}
+#bai .team p+p{margin-top:8px}
+.team .role{font-weight:700;color:var(--title)}
+
+/* lesson 6: principles */
+#san-pham ol.notes.rulecards{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+#san-pham ol.notes.rulecards li{margin:0;padding:18px;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);background:var(--paper);color:var(--ink)}
+#san-pham ol.notes.rulecards li::before{left:auto;right:14px;top:10px}
+.rulecards .ico{width:84px;height:84px;margin-bottom:10px}
+.rulecards strong{display:block;font-size:1.1rem}
+
+/* recap page */
+.path .thumb{width:100%;height:auto;margin-bottom:8px}
+.love{display:flow-root}
+.love-art{float:right;width:min(440px,42%);height:auto;margin:10px 0 10px 24px}
+
+@media (max-width:1100px){
+  .timeline.flow,.criteria,.team{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+  .deco.art{width:300px}
+  #bai:not(.recap-page)>.wrap>h1{max-width:min(22ch,100% - 320px)}
+}
+@media (max-width:860px){
+  .deco.art,.recap-page .deco.art{width:min(320px,100%);margin:0 auto 12px}
+  .deco.art .num{position:absolute;left:0;bottom:0;width:64px;height:64px;font-size:1.4rem}
+  .deco.art{position:relative;top:0}
+  #bai:not(.recap-page)>.wrap>h1{max-width:100%}
+  .charts{grid-template-columns:minmax(0,1fr)}
+  .timeline.rows>li{grid-template-columns:minmax(0,1fr);padding:16px 14px}
+  .timeline.rows>li>.ico{grid-row:auto;width:72px;height:72px}
+  .hard.pairs span{justify-self:center}
+  .love-art{float:none;width:100%;margin:0 0 16px}
+}
